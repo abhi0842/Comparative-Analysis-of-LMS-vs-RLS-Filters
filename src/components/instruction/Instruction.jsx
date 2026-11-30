@@ -17,10 +17,10 @@ export const Instruction = () => {
               <li><b>Select an artifact.</b> In Step 2, choose PLI, baseline wander, or EMG from the dropdown. Noise frequency and amplitude are fixed to the simulation's standard settings.</li>
               <li><b>Create the noisy input and reference.</b> Click <b>Add Artifact → Build d[n] &amp; x[n]</b>. The simulation forms <i>d[n] = s[n] + v[n]</i> and a correlated sensor reference <i>x[n]</i>. Inspect the displayed desired and reference signals.</li>
               <li><b>Set both algorithms' parameters.</b> Adjust filter order <i>M</i>, LMS step size <i>μ</i>, and RLS forgetting factor <i>λ</i> and covariance initialization <i>δ</i> in Step 3. A λ closer to 1 gives RLS longer memory; LMS μ controls how quickly its weights adapt.</li>
-              <li><b>Run the comparison.</b> Click <b>Run LMS + RLS</b>. The time-domain chart overlays the clean ECG, artifact-contaminated input, LMS output, and RLS output on the same sample window.</li>
+              <li><b>Run the comparison.</b> Click <b>Run LMS + RLS</b>. The time-domain chart overlays the clean ECG with the LMS and RLS outputs on the same sample window.</li>
               <li><b>Inspect the frequency-domain result.</b> Click <b>View PSD</b> to compare the clean, contaminated, LMS, and RLS spectra on a shared scale.</li>
               <li><b>Check quantitative performance.</b> Click <b>View Metrics</b> to compare contaminated input, LMS, and RLS using MSE, PSNR, SNR, and correlation.</li>
-              <li><b>Inspect adaptation.</b> Review the RLS weight, gain norm, and covariance trace plots below the time-domain comparison to see how its solution evolves over sample index <i>n</i>.</li>
+              <li><b>Inspect adaptation.</b> Review the LMS weight, error-power, and weight-update plots, along with the RLS weight, gain-norm, and covariance-trace plots below the time-domain comparison to see how both algorithms evolve over sample index <i>n</i>.</li>
             </ol>
           </section>
 
